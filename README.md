@@ -3,7 +3,9 @@
 The Bryson Systems website. A static site (plain HTML, no build step), deployed on Netlify.
 
 ## Structure
-- `index.html` — homepage
+- `index.html` — portfolio homepage. Three profile pictures (GitHub, LinkedIn, Roblox) switch between the Dev, Professional and Games views; each view is also a link (`/#dev`, `/#pro`, `/#games`).
+- `assets/` — avatars, game icons, talk photos and demo videos used by the homepage
+- `bryson-fm/demo-tape.html` — the Bryson FM demo tape (self-contained bundled page)
 - `blog/` — blog index and posts
   - `blog/bio-md/` — the bio.md launch post. `post.md` is the editable source; `index.html` is the rendered page (the markdown is spliced between the `content:start` / `content:end` markers).
 

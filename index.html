@@ -70,6 +70,14 @@ img, video { display: block; max-width: 100%; }
   font-size: 0.78rem;
 }
 
+img.brand-mark {
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--accent);
+  transition: box-shadow 0.25s ease;
+}
+
 .nav {
   display: flex;
   gap: clamp(14px, 3vw, 28px);
@@ -449,7 +457,7 @@ footer a:hover { color: var(--ink); }
   <body data-view="dev">
     <header class="site-header">
       <a class="brand" href="/" aria-label="Bryson Lee-Kwen home">
-        <span class="brand-mark">BL</span>
+        <img class="brand-mark" id="brand-avatar" src="/assets/avatar-github.png" alt="" width="34" height="34">
         <span>Bryson Lee-Kwen</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
@@ -774,6 +782,7 @@ footer a:hover { color: var(--ink); }
             tab.setAttribute('aria-selected', on);
             tab.tabIndex = on ? 0 : -1;
             document.getElementById(tab.dataset.for).hidden = !on;
+            if (on) document.getElementById('brand-avatar').src = tab.querySelector('img').src;
           }
           if (push) history.replaceState(null, '', '#' + view);
         }

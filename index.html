@@ -442,8 +442,18 @@ h3 { margin: 0; font-size: 1.12rem; line-height: 1.25; }
 .game img { width: 96px; height: 96px; border-radius: 16px; }
 .game .info { display: grid; gap: 6px; }
 
-.game.big { grid-template-columns: 180px minmax(0, 1fr); }
-.game.big img { width: 180px; height: 180px; border-radius: 22px; }
+.game-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+
+.game.big {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+}
+.game.big .cover { width: 100%; height: auto; border-radius: 8px; }
+.game.big .info { gap: 12px; }
+.game-heading { display: flex; align-items: center; gap: 12px; }
+.game-heading img { width: 52px; height: 52px; border-radius: 12px; }
+.game-heading h3 { font-size: 1.5rem; }
 
 .status {
   justify-self: start;
@@ -494,7 +504,6 @@ footer a:hover { color: var(--ink); }
   .media-grid, .talk { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .game.big { grid-template-columns: 1fr; }
-  .game.big img { width: 140px; height: 140px; }
   .studio .button { margin-left: 0; }
   .nav a:not(:last-child) { display: none; }
 }
@@ -745,40 +754,54 @@ footer a:hover { color: var(--ink); }
           <img class="logo" src="/assets/nightrock-logo.png" alt="NightRock Interactive logo" width="64" height="64">
           <div>
             <h3>NightRock Interactive</h3>
-            <p>My Roblox studio. "We make cool games." 1,600+ community members.</p>
+            <p>My Roblox studio. Our five games have passed 34,800 visits, and more than 1,800 people have joined the community.</p>
           </div>
           <a class="button" href="https://www.roblox.com/communities/881913767/NightRock-Interactive#!/about" target="_blank" rel="noopener">Join the community ↗</a>
         </div>
 
         <p class="section-label">Flagship</p>
         <article class="card game big">
-          <img src="/assets/game-dive.png" alt="Dive and Steal Eggs! game icon" width="180" height="180" loading="lazy">
+          <img class="cover" src="/assets/game-skate-rush-gliders.webp" alt="Three Skate Rush racers open their gliders above an ice track." width="767" height="432" loading="lazy">
           <div class="info">
-            <span class="status live">Live · 16K+ visits</span>
-            <h3 style="font-size: 1.4rem;">Dive and Steal Eggs! 🤿</h3>
-            <p>Steal eggs from the creatures guarding them and race back to shore. Hatch rare pets in your tank, then spend the cash they earn on a better suit and treadmill so you can dive deeper.</p>
-            <a class="more" href="https://www.roblox.com/games/105758614818014" target="_blank" rel="noopener">Play on Roblox ↗</a>
+            <div class="game-heading">
+              <img src="/assets/game-skate-rush.png" alt="" width="52" height="52" loading="lazy">
+              <div>
+                <h3>Skate Rush</h3>
+                <span class="status live">Live · 15K+ visits</span>
+              </div>
+            </div>
+            <p>Race on skates across 12 winter courses. Fly through the glider rings at Aurora Skyport or take the cannon back uphill on Yeti Summit. You can also host a tournament with friends on a private server.</p>
+            <a class="more" href="https://www.roblox.com/games/78750530661612" target="_blank" rel="noopener">Play Skate Rush on Roblox ↗</a>
           </div>
         </article>
 
         <p class="section-label">More from NightRock</p>
-        <div class="grid">
+        <div class="grid game-grid">
           <article class="card game">
-            <img src="/assets/game-skate-rush.png" alt="Skate Rush icon" width="96" height="96" loading="lazy">
+            <img src="/assets/game-dive.png" alt="Dive and Steal Eggs! icon" width="96" height="96" loading="lazy">
             <div class="info">
-              <span class="status live">Beta · 8.9K+ visits</span>
-              <h3>Skate Rush</h3>
-              <p>Race on skates across eight courses. Hit trampolines and grab power-ups to pass the skaters ahead of you.</p>
-              <a class="more" href="https://www.roblox.com/games/78750530661612" target="_blank" rel="noopener">Play ↗</a>
+              <span class="status live">Live · 17.9K+ visits</span>
+              <h3>Dive and Steal Eggs! 🤿</h3>
+              <p>Steal an egg from its underwater guardian and get it back to shore. The pets you hatch earn cash for better diving gear.</p>
+              <a class="more" href="https://www.roblox.com/games/105758614818014" target="_blank" rel="noopener">Play ↗</a>
             </div>
           </article>
           <article class="card game">
             <img src="/assets/game-crush-everything.png" alt="Crush Everything! icon" width="96" height="96" loading="lazy">
             <div class="info">
-              <span class="status">In development</span>
+              <span class="status">In development · 300+ visits</span>
               <h3>Crush Everything!</h3>
-              <p>Work the lever on a hydraulic press to crush objects for scrap. Buy a crate to see what breaks next, or put your earnings toward a stronger press.</p>
+              <p>Lower a hydraulic press onto your latest crate find. Spend the scrap on another crate or save it for a stronger press.</p>
               <a class="more" href="https://www.roblox.com/games/107661655911097" target="_blank" rel="noopener">View ↗</a>
+            </div>
+          </article>
+          <article class="card game">
+            <img src="/assets/game-jet-skiing.png" alt="Jet Skiing test build on open water" width="96" height="96" loading="lazy">
+            <div class="info">
+              <span class="status">Testing · 10+ visits</span>
+              <h3>Jet Skiing</h3>
+              <p>My latest prototype is a jet ski sandbox. I’m testing how the ski handles turns and waves on open water.</p>
+              <a class="more" href="https://www.roblox.com/games/95522482367292" target="_blank" rel="noopener">View ↗</a>
             </div>
           </article>
           <article class="card game">
@@ -786,7 +809,7 @@ footer a:hover { color: var(--ink); }
             <div class="info">
               <span class="status">Inactive · 1.4K+ visits</span>
               <h3>Hold Please!</h3>
-              <p>A call-centre scam comedy: "Every caller is a winner. *Fees apply.*" NightRock's first game.</p>
+              <p>NightRock’s first game puts you and your friends on the phones at Totally Legit Deals Inc. Talk callers into buying a “fix” before the shift ends.</p>
               <a class="more" href="https://www.roblox.com/games/98653383696453" target="_blank" rel="noopener">View ↗</a>
             </div>
           </article>
